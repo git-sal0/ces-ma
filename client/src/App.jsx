@@ -15,10 +15,10 @@ function App() {
         <Route path="/login" element={<Login />} />       {/* NEW */}
         <Route path="/about" element={<About />} />       {/* NEW */}
         <Route path="/contact" element={<Contact />} />   {/* NEW */}
-      </Routes>
+       </Routes>
       </main>
       <Footer /> {/* NEW */}
-    </div>
+  /*  </div>
   )
 }
 

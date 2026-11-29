@@ -1,50 +1,88 @@
-import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
-import { GraduationCap, Menu, X } from 'lucide-react'
+import { useEffect, useRef } from 'react'
+import { Menu, X } from 'lucide-react'
+
+import { NavigationProvider } from '../context/NavigationProvider'
+import { useNavigation } from '../context/useNavigation'
+
+import Logo from './navbar/Logo'
+import NavLinks from './navbar/NavLinks'
+import SearchBar from './navbar/SearchBar'
+import LoginButton from './navbar/LoginButton'
+
 import '../css/Navbar.css'
 
-const navLinks = [
-  { label: 'Accueil', to: '/' },
-  { label: 'À propos', to: '/about' },
-  { label: 'Contact', to: '/contact' },
-  { label: 'Connexion', to: '/login', cta: true },
-]
+function NavbarContent() {
+  const { state, dispatch } = useNavigation()
+  const navbarRef = useRef(null)
 
-function Navbar() {
-  const [open, setOpen] = useState(false)
+  useEffect(() => {
+    function handleOutsideClick(event) {
+      if (
+        navbarRef.current &&
+        !navbarRef.current.contains(event.target)
+      ) {
+        dispatch({ type: 'CLOSE_NAVIGATION' })
+      }
+    }
+
+    function handleEscape(event) {
+      if (event.key === 'Escape') {
+        dispatch({ type: 'CLOSE_NAVIGATION' })
+      }
+    }
+
+    document.addEventListener('mousedown', handleOutsideClick)
+    document.addEventListener('keydown', handleEscape)
+
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick)
+      document.removeEventListener('keydown', handleEscape)
+    }
+  }, [dispatch])
 
   return (
-    <header className="navbar">
+    <header className="navbar" ref={navbarRef}>
       <div className="navbar-inner">
-        <Link to="/" className="navbar-logo" onClick={() => setOpen(false)}>
-          <GraduationCap size={26} />
-          <span>CES.ma</span>
-        </Link>
+        <Logo />
 
         <button
           type="button"
           className="navbar-toggle"
-          aria-label="Menu"
-          onClick={() => setOpen(!open)}
+          aria-label="Ouvrir le menu"
+          aria-expanded={state.mobileMenuOpen}
+          onClick={() =>
+            dispatch({ type: 'TOGGLE_MOBILE' })
+          }
         >
-          {open ? <X size={24} /> : <Menu size={24} />}
+          {state.mobileMenuOpen ? (
+            <X size={23} />
+          ) : (
+            <Menu size={23} />
+          )}
         </button>
 
-        <nav className={`navbar-links ${open ? 'open' : ''}`}>
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              end
-              className={`navbar-link ${link.cta ? 'navbar-login' : ''}`}
-              onClick={() => setOpen(false)}
-            >
-              {link.label}
-            </NavLink>
-          ))}
-        </nav>
+        <div
+          className={`navbar-content ${
+            state.mobileMenuOpen ? 'mobile-open' : ''
+          }`}
+        >
+          <NavLinks />
+
+          <div className="navbar-actions">
+            <SearchBar />
+            <LoginButton />
+          </div>
+        </div>
       </div>
     </header>
+  )
+}
+
+function Navbar() {
+  return (
+    <NavigationProvider>
+      <NavbarContent />
+    </NavigationProvider>
   )
 }
 
