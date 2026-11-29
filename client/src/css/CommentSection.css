@@ -1,0 +1,141 @@
+.comment-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.comment-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.comment-textarea {
+  width: 100%;
+  resize: vertical;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.comment-textarea:focus {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 1px;
+}
+
+.comment-form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.comment-counter {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.comment-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-on-primary);
+  background: var(--primary);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.comment-submit:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.comment-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.comment-form .error-message {
+  margin-top: 10px;
+}
+
+.comment-login {
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  background: var(--primary-soft);
+  border-radius: var(--radius);
+}
+
+.comment-login a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.comment-empty {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 20px;
+}
+
+.comment-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.comment-item {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.comment-avatar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.comment-body {
+  min-width: 0;
+}
+
+.comment-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-bottom: 4px;
+}
+
+.comment-meta span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.comment-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
