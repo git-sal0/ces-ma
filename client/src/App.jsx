@@ -1,4 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
+import ExamList from './pages/ExamList'
+import CityExamList from './pages/CityExamList'
+import SchoolCities from './pages/SchoolCities'
 import Navbar from './components/Navbar'   // NEW
 import Footer from './components/Footer'   // NEW
 import Home from './pages/Home'
@@ -11,6 +14,10 @@ function App() {
       <Navbar /> {/* NEW */}
       <main style={{ flex: 1 }}>
       <Routes>
+        <Route path="/etablissement/:schoolId" element={<ExamList />} />
+        <Route path="/recherche" element={<SchoolCities />} />
+        <Route path="/etablissement/:schoolId" element={<ExamList />} />
+<Route path="/etablissement/:schoolId/:cityId" element={<CityExamList />} />
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />       {/* NEW */}
         <Route path="/about" element={<About />} />       {/* NEW */}

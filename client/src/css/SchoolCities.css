@@ -1,0 +1,213 @@
+
+/* PAGE */
+.schools-page {
+  background: var(--bg);
+  min-height: 650px;
+  font-family: Arial, sans-serif;
+}
+
+/* HERO */
+.schools-hero {
+  position: relative;
+  background: #173B75;
+  color: white;
+  overflow: hidden;
+  padding: 35px 0 25px;
+border-radius: 25px;
+}
+
+.schools-hero .schools-container {
+  position: relative;
+  z-index: 1;
+}
+
+.schools-hero h1 {
+  color: white;
+  font-size: 38px;
+  font-weight: 800;
+}
+.schools-hero p {
+  color: white;
+}
+
+/* DECORATION */
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.10;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70' viewBox='0 0 70 70'%3E%3Cpath d='M35 3 L42 22 L62 12 L53 32 L68 35 L53 42 L62 62 L42 53 L35 68 L28 53 L8 62 L17 42 L2 35 L17 28 L8 8 L28 17 Z' fill='none' stroke='%23ffffff' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-size: 70px 70px;
+}
+
+/* CONTAINER */
+.schools-container {
+  max-width: 1210px;
+  width: calc(100% - 50px);
+  margin: auto;
+}
+
+/* SEARCH */
+.schools-search {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  max-width: 725px;
+  background: white;
+  color: var(--primary);
+  padding: 0 19px;
+  height: 55px;
+  border-radius: 13px;
+  margin-bottom: 30px;
+}
+
+.schools-search input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  color: var(--text);
+}
+
+.schools-search input::placeholder {
+  color: var(--slate-500);
+}
+
+/* COUNT */
+.schools-count {
+  display: inline-block;
+  background: white;
+  color: #173B75;
+  padding: 8px 17px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* RESULTS */
+.schools-results {
+  padding: 24px 0 65px;
+  background: var(--bg);
+}
+
+.schools-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* CARD */
+.school-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  overflow: hidden;
+  min-width: 0;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.school-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(15, 47, 80, 0.12);
+}
+
+/* IMAGE */
+.school-image {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  background-color: var(--blue-50);
+  border-bottom: 1px solid var(--border);
+}
+
+.school-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* CARD INFO */
+.school-info {
+  padding: 12px 15px;
+}
+
+.school-info h3 {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 9px;
+}
+
+.school-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* EMPTY RESULT */
+.no-schools {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 50px 15px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+  .schools-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .schools-hero {
+    padding: 45px 0 28px;
+  }
+
+  .schools-hero h1 {
+    font-size: 30px;
+  }
+
+  .schools-hero h1 br {
+    display: none;
+  }
+
+  .schools-container {
+    width: calc(100% - 32px);
+  }
+
+  .schools-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .school-image {
+    height: 120px;
+  }
+
+  .school-info {
+    padding: 11px;
+  }
+
+  .school-info h3 {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .schools-grid {
+    grid-template-columns: 1fr;
+  }
+}
