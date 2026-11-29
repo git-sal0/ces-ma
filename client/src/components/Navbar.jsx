@@ -3,14 +3,11 @@ import { Link, NavLink } from 'react-router-dom'
 import { GraduationCap, Menu, X } from 'lucide-react'
 import '../css/Navbar.css'
 
-// Edit paths here only. They must match the routes in App.jsx.
-// The 4 deep links use example values (encg / agadir / management / e1) until the real data exists.
 const navLinks = [
   { label: 'Accueil', to: '/' },
-  { label: 'Écoles', to: '/schools/encg' },
-  { label: 'Filières', to: '/schools/encg/agadir' },
-  { label: 'Épreuves', to: '/schools/encg/agadir/management' },
-  { label: 'Visionneuse', to: '/exams/e1' },
+  { label: 'À propos', to: '/about' },
+  { label: 'Contact', to: '/contact' },
+  { label: 'Connexion', to: '/login', cta: true },
 ]
 
 function Navbar() {
@@ -39,7 +36,7 @@ function Navbar() {
               key={link.to}
               to={link.to}
               end
-              className="navbar-link"
+              className={`navbar-link ${link.cta ? 'navbar-login' : ''}`}
               onClick={() => setOpen(false)}
             >
               {link.label}
