@@ -1,4 +1,5 @@
 :root {
+  font-family: 'Vazir', sans-serif !important;
   /* Green scale (single hue, light to dark) */
   --green-50:  #f4fbf7;
   --green-100: #e3f5ea;

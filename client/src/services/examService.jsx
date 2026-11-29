@@ -1,32 +1,50 @@
-import { exams, filieres, schools, comments as mockComments, quizzes } from '../data/mockData'
+import { db } from './mockDb'
 import { getCurrentUser } from './authService'
-
-//Copie en memoire : les commentaires ajoutes restent jusqu'au rechargement de la page.
-const comments = [...mockComments]
 
 const wait = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms))
 
-// apres: GET /api/exams/:id
-export async function getExamById(id) {
-  await wait()
-
-  const exam = exams.find((e) => e._id === id)
-  if (!exam) throw new Error('Concours introuvable')
-
-  const filiere = filieres.find((f) => f._id === exam.filiereId)
-  const school = schools.find((s) => s._id === filiere?.schoolId)
+// Adds the school, the filiere and the comments to an exam
+function withRelations(exam) {
+  const filiere = db.filieres.find((f) => f._id === exam.filiereId)
+  const school = db.schools.find((s) => s._id === (exam.schoolId || filiere?.schoolId))
 
   return {
     ...exam,
     filiere: filiere ? { _id: filiere._id, name: filiere.name, slug: filiere.slug } : null,
     school: school ? { _id: school._id, name: school.name, slug: school.slug } : null,
-    comments: comments
-      .filter((c) => c.examId === id)
+    comments: db.comments
+      .filter((c) => c.examId === exam._id)
       .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)),
   }
 }
 
-// apres: POST /api/exams/:id/comments
+// Later: GET /api/exams/:id
+export async function getExamById(id) {
+  await wait()
+
+  const exam = db.exams.find((e) => e._id === id)
+  if (!exam) throw new Error('Concours introuvable')
+
+  return withRelations(exam)
+}
+
+// Later: GET /api/exams
+export async function getExams() {
+  await wait(200)
+  return db.exams.map(withRelations)
+}
+
+// Later: GET /api/schools (each school with its filieres)
+export async function getSchoolsAndFilieres() {
+  await wait(200)
+
+  return db.schools.map((school) => ({
+    ...school,
+    filieres: db.filieres.filter((f) => f.schoolId === school._id),
+  }))
+}
+
+// Later: POST /api/exams/:id/comments
 export async function addComment(examId, text) {
   await wait(200)
 
@@ -35,7 +53,9 @@ export async function addComment(examId, text) {
 
   const cleanText = text.trim()
   if (!cleanText) throw new Error('Le commentaire est vide')
-  if (cleanText.length > 500) throw new Error('Le commentaire est trop long (500 caractères max)')
+  if (cleanText.length > 500) {
+    throw new Error('Le commentaire est trop long (500 caractères max)')
+  }
 
   const comment = {
     _id: `cm${Date.now()}`,
@@ -45,12 +65,12 @@ export async function addComment(examId, text) {
     text: cleanText,
     createdAt: new Date().toISOString(),
   }
-  comments.push(comment)
+  db.comments = [...db.comments, comment]
   return comment
 }
 
-// apres: GET /api/exams/:id/quiz (return null lorsque l' exam n'a aucun quiz)
+// Later: GET /api/exams/:id/quiz (returns null when the exam has no quiz yet)
 export async function getQuizByExamId(examId) {
   await wait(200)
-  return quizzes.find((q) => q.examId === examId) || null
+  return db.quizzes.find((q) => q.examId === examId) || null
 }

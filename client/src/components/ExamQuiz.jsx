@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Sparkles, CircleCheck, CircleX, RotateCcw } from 'lucide-react'
+import { CircleCheck, CircleX, RotateCcw } from 'lucide-react'
 import { getQuizByExamId } from '../services/examService'
 import '../css/ExamQuiz.css'
 
@@ -45,8 +45,7 @@ function ExamQuiz({ examId }) {
   if (!quiz) {
     return (
       <div className="quiz-card quiz-empty">
-        <Sparkles size={22} />
-        <p>Le quiz de ce concours sera bientôt disponible.</p>
+        <p>Aucun quiz disponible pour ce sujet.</p>
       </div>
     )
   }
@@ -80,7 +79,7 @@ function ExamQuiz({ examId }) {
             ? 'Parfait, bravo !'
             : score >= total / 2
               ? 'Bien joué, continuez à réviser.'
-              : "Il faut encore réviser, relisez le sujet et réessayez."}
+              : 'Il faut encore réviser, relisez le sujet et réessayez.'}
         </p>
         <button type="button" className="quiz-btn quiz-btn-primary" onClick={restart}>
           <RotateCcw size={16} /> Recommencer
@@ -92,12 +91,12 @@ function ExamQuiz({ examId }) {
   return (
     <div className="quiz-card">
       <div className="quiz-header">
-        <span className="quiz-badge">
-          <Sparkles size={14} /> Généré par IA (démo)
-        </span>
         <span className="quiz-progress">
           Question {current + 1} / {total}
         </span>
+        <button type="button" className="quiz-reset" onClick={restart}>
+          <RotateCcw size={13} /> Réinitialiser
+        </button>
       </div>
 
       <h3 className="quiz-question">{question.question}</h3>
