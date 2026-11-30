@@ -121,7 +121,7 @@ function Hero() {
 
           <div className="hero-buttons">
 
-            <Link to="/login" className="hero-btn primary-btn">
+            <Link to="/recherche" className="hero-btn primary-btn">
               <Rocket size={15} />
               Commencer maintenant
               <ArrowRight size={15} />
@@ -227,7 +227,7 @@ function Features() {
 
 function SchoolCard({ name, image }) {
   return (
-    <Link to="/schools" className="school-card">
+    <Link to="/recherche" className="school-card">
 
       <img src={image} alt={name} />
 
@@ -297,7 +297,7 @@ function PopularSchools() {
 
         <h2>Nos écoles populaires</h2>
 
-        <Link to="/schools" className="view-all">
+        <Link to="/recherche" className="view-all">
           Voir toutes les écoles
           <ArrowRight size={15} />
         </Link>
