@@ -1,7 +1,7 @@
 // Fake database. Same field names as the future MongoDB collections.
 // Pages never import this file: they go through services/.
 
-export const schools = [
+export const baseSchools = [
   {
     _id: 's1',
     slug: 'encg-agadir',
@@ -31,14 +31,14 @@ export const schools = [
   },
 ]
 
-export const filieres = [
+export const baseFilieres = [
   { _id: 'f1', slug: 'management', name: 'Management', schoolId: 's1' },
   { _id: 'f2', slug: 'finance', name: 'Finance', schoolId: 's1' },
   { _id: 'f3', slug: 'marketing', name: 'Marketing', schoolId: 's2' },
   { _id: 'f4', slug: 'genie-informatique', name: 'Génie informatique', schoolId: 's3' },
 ]
 
-export const exams = [
+export const baseExams = [
   {
     _id: 'e1',
     filiereId: 'f1',
@@ -106,10 +106,191 @@ export const exams = [
   },
 ]
 
+function toSlug(value) {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+}
+
+const sampleCatalog = [
+  {
+    type: 'ENCG',
+    fullName: 'École Nationale de Commerce et de Gestion',
+    cities: [
+      ['Agadir', [2025, 2024, 2023, 2022]],
+      ['Casablanca', [2025, 2024, 2023]],
+      ['Settat', [2025, 2024, 2023]],
+      ['Tanger', [2025, 2024]],
+      ['Marrakech', [2025, 2024]],
+      ['Oujda', [2025, 2024]],
+      ['El Jadida', [2025, 2024]],
+      ['Fès', [2025, 2024]],
+      ['Kénitra', [2025, 2024]],
+      ['Béni Mellal', [2025, 2024]],
+      ['Dakhla', [2025, 2024]],
+    ],
+  },
+  {
+    type: 'ENSA',
+    fullName: 'École Nationale des Sciences Appliquées',
+    cities: [
+      ['Agadir', [2025, 2024, 2023, 2022]],
+      ['Al Hoceima', [2025, 2024, 2023]],
+      ['Fès', [2025, 2024, 2023]],
+      ['Kénitra', [2025, 2024, 2023]],
+      ['Marrakech', [2025, 2024, 2023]],
+      ['Oujda', [2025, 2024, 2023]],
+      ['Safi', [2025, 2024, 2023]],
+      ['Tanger', [2025, 2024, 2023]],
+      ['Tétouan', [2025, 2024, 2023]],
+    ],
+  },
+  {
+    type: 'ENSIAS',
+    fullName: "École Nationale Supérieure d'Informatique et d'Analyse des Systèmes",
+    cities: [['Rabat', [2025, 2024, 2023, 2022]]],
+  },  {
+    type: 'EHTP',
+    fullName: 'École Hassania des Travaux Publics',
+    cities: [['Casablanca', [2025, 2024, 2023]]],
+  },
+  {
+    type: 'EST',
+    fullName: 'École Supérieure de Technologie',
+    cities: [
+      ['Agadir', [2025, 2024, 2023]],
+      ['Casablanca', [2025, 2024]],
+      ['Fès', [2025, 2024]],
+      ['Meknès', [2025, 2024]],
+      ['Oujda', [2025, 2024]],
+      ['Salé', [2025, 2024]],
+      ['Safi', [2025, 2024]],
+    ],
+  },
+  {
+    type: 'FST',
+    fullName: 'Faculté des Sciences et Techniques',
+    cities: [
+      ['Béni Mellal', [2025, 2024]],
+      ['Errachidia', [2025, 2024]],
+      ['Fès', [2025, 2024, 2023]],
+      ['Marrakech', [2025, 2024, 2023]],
+      ['Mohammedia', [2025, 2024]],
+      ['Settat', [2025, 2024]],
+      ['Tanger', [2025, 2024, 2023]],
+    ],
+  },
+  {
+    type: 'ENSAM',
+    fullName: "École Nationale Supérieure d'Arts et Métiers",
+    cities: [
+      ['Casablanca', [2025, 2024, 2023]],
+      ['Meknès', [2025, 2024, 2023]],
+      ['Rabat', [2025, 2024]],
+    ],
+  },
+  {
+    type: 'INPT',
+    fullName: 'Institut National des Postes et Télécommunications',
+    cities: [['Rabat', [2025, 2024, 2023]]],
+  },
+  {
+    type: 'ISCAE',
+    fullName: "Institut Supérieur de Commerce et d'Administration des Entreprises",
+    cities: [
+      ['Casablanca', [2025, 2024, 2023]],
+      ['Rabat', [2025, 2024]],
+    ],
+  },
+  {
+    type: 'IAV',
+    fullName: 'Institut Agronomique et Vétérinaire Hassan II',
+    cities: [['Rabat', [2025, 2024, 2023]]],
+  },
+  {
+    type: 'Médecine',
+    fullName: 'Faculté de Médecine',
+    cities: [
+      ['Agadir', [2025, 2024]],
+      ['Casablanca', [2025, 2024, 2023]],
+      ['Fès', [2025, 2024]],
+      ['Marrakech', [2025, 2024]],
+      ['Oujda', [2025, 2024]],
+      ['Rabat', [2025, 2024, 2023]],
+      ['Tanger', [2025, 2024]],
+    ],
+  },
+  {
+    type: 'Pharmacie',
+    fullName: 'Faculté de Pharmacie',
+    cities: [
+      ['Casablanca', [2025, 2024]],
+      ['Rabat', [2025, 2024]],
+    ],
+  },
+]
+
+const generatedSchools = []
+const generatedFilieres = []
+const generatedExams = []
+
+for (const { type, fullName, cities } of sampleCatalog) {
+  for (const [city, years] of cities) {
+    const key = `${toSlug(type)}-${toSlug(city)}`
+
+    let school = baseSchools.find((s) => s.type === type && s.city === city)
+    if (!school) {
+      school = {
+        _id: `gs-${key}`,
+        slug: key,
+        name: `${type} ${city}`,
+        type,
+        city,
+        description: `${fullName} - ${city}.`,
+        logoUrl: '',
+      }
+      generatedSchools.push(school)
+    }
+
+    let filiere = [...baseFilieres, ...generatedFilieres].find((f) => f.schoolId === school._id)
+    if (!filiere) {
+      filiere = { _id: `gf-${key}`, slug: 'concours-general', name: 'Concours général', schoolId: school._id }
+      generatedFilieres.push(filiere)
+    }
+
+    const knownYears = baseExams
+      .filter((e) => baseFilieres.some((f) => f._id === e.filiereId && f.schoolId === school._id))
+      .map((e) => e.year)
+
+    for (const year of years) {
+      if (knownYears.includes(year)) continue
+      generatedExams.push({
+        _id: `gx-${key}-${year}`,
+        filiereId: filiere._id,
+        year,
+        title: `Concours ${type} ${city} ${year}`,
+        description: 'Épreuve de démonstration (données fictives).',
+        fileUrl: '/sample/exam-sample.pdf',
+        fileName: `concours-${key}-${year}.pdf`,
+        cloudLinks: [],
+        hasQuiz: false,
+        createdAt: `${year}-06-15T10:00:00.000Z`,
+      })
+    }
+  }
+}
+
+export const schools = [...baseSchools, ...generatedSchools]
+export const filieres = [...baseFilieres, ...generatedFilieres]
+export const exams = [...baseExams, ...generatedExams]
 export const users = [
   { _id: 'u1', name: 'Étudiant Demo', email: 'demo@ces.ma', role: 'user' },
   { _id: 'u2', name: 'Salma B.', email: 'salma@ces.ma', role: 'user' },
   { _id: 'u3', name: 'Yassine K.', email: 'yassine@ces.ma', role: 'user' },
+  
 ]
 
 export const comments = [

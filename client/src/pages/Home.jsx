@@ -226,7 +226,7 @@ function Features() {
 
 function SchoolCard({ name, image }) {
   return (
-    <Link to="/schools" className="school-card">
+    <Link to="/recherche" className="school-card">
 
       <img src={image} alt={name} />
 
@@ -296,7 +296,7 @@ function PopularSchools() {
 
         <h2>Nos écoles populaires</h2>
 
-        <Link to="/schools" className="view-all">
+        <Link to="/recherche" className="view-all">
           Voir toutes les écoles
           <ArrowRight size={15} />
         </Link>

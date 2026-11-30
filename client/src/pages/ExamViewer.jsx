@@ -7,6 +7,7 @@ import PdfViewer from '../components/PdfViewer'
 import ExamQuiz from '../components/ExamQuiz'
 import CommentSection from '../components/CommentSection'
 import '../css/ExamViewer.css'
+import { slugify } from '../services/catalogService'
 
 // La cle reinitialise tout l'etat lorsque l'URL change vers un autre examen.
 
@@ -59,7 +60,7 @@ function ExamPage({ examId }) {
     return (
       <div className="exam-viewer">
         <p className="error-message">{errorMessage}</p>
-        <Link to="/schools" className="exam-back">
+        <Link to="/recherche" className="exam-back">
           Retour aux écoles
         </Link>
       </div>
@@ -72,11 +73,19 @@ function ExamPage({ examId }) {
   return (
     <div className="exam-viewer">
       <nav className="exam-breadcrumb" aria-label="Fil d'Ariane">
-        <Link to="/schools">Écoles</Link>
+                <Link to="/recherche">Écoles</Link>
         {exam.school && (
           <>
             <span>/</span>
-            <Link to={`/schools/${exam.school.slug}`}>{exam.school.name}</Link>
+            {exam.school.type && exam.school.city ? (
+              <Link
+                to={`/etablissement/${slugify(exam.school.type)}/${slugify(exam.school.city)}`}
+              >
+                {exam.school.name}
+              </Link>
+            ) : (
+              <span>{exam.school.name}</span>
+            )}
           </>
         )}
         {exam.filiere && (

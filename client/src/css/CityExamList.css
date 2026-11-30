@@ -179,3 +179,10 @@
 .year-button:not(:disabled):hover {
   filter: brightness(0.9);
 }
+a.year-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  cursor: pointer;
+}
