@@ -11,7 +11,7 @@ function withRelations(exam) {
   return {
     ...exam,
     filiere: filiere ? { _id: filiere._id, name: filiere.name, slug: filiere.slug } : null,
-    school: school ? { _id: school._id, name: school.name, slug: school.slug } : null,
+    school: school ? { _id: school._id, name: school.name, slug: school.slug, type: school.type, city: school.city } : null,
     comments: db.comments
       .filter((c) => c.examId === exam._id)
       .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)),

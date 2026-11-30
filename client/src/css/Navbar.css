@@ -296,3 +296,89 @@
     height: 42px;
   }
 }
+/* ===== Concours dropdown (added) ===== */
+.navbar-dropdown {
+  position: relative;
+}
+
+.navbar-dropdown-toggle {
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.navbar-chevron {
+  transition: transform 0.2s;
+}
+
+.navbar-chevron.open {
+  transform: rotate(180deg);
+}
+
+.navbar-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 200;
+  min-width: 260px;
+  padding: 8px;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: var(--radius, 8px);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+}
+
+.navbar-dropdown-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-dropdown-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: var(--text, #14264d);
+  text-decoration: none;
+}
+
+.navbar-dropdown-item span {
+  font-size: 0.8rem;
+  color: var(--text-muted, #53627e);
+}
+
+.navbar-dropdown-item:hover {
+  background: var(--primary-soft, #eef3ff);
+}
+
+.navbar-dropdown-all {
+  display: block;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border, #e5e7eb);
+  font-weight: 600;
+  color: var(--primary, #1760dc);
+  text-decoration: none;
+}
+
+.navbar-dropdown-all:hover {
+  text-decoration: underline;
+}
+
+.navbar-dropdown-note {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  color: var(--text-muted, #53627e);
+}
+
+/* Mobile menu: the dropdown opens inside the menu instead of floating */
+.navbar-content.mobile-open .navbar-dropdown-menu {
+  position: static;
+  min-width: 0;
+  margin-top: 6px;
+  box-shadow: none;
+}
