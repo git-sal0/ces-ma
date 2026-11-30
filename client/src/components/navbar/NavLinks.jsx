@@ -1,4 +1,3 @@
-
 import { NavLink } from 'react-router-dom'
 import {
   House,
@@ -8,24 +7,28 @@ import {
   Info,
   Mail,
 } from 'lucide-react'
+import { useNavigation } from '../../context/useNavigation'
 
 function NavLinks() {
+  const { dispatch } = useNavigation()
+
   const links = [
     { label: 'Accueil', to: '/', icon: House },
-    { label: 'Écoles', to: '/schools', icon: School },
-    { label: 'Concours', to: '/exams', icon: Trophy },
-    { label: 'Préparation', to: '/resources', icon: BookOpen },
+    { label: 'Écoles', to: '/recherche', icon: School },
+    { label: 'Concours', to: '/exams/ex1', icon: Trophy },
+    { label: 'Préparation', to: '/recherche', icon: BookOpen },
     { label: 'À propos', to: '/about', icon: Info },
     { label: 'Contact', to: '/contact', icon: Mail },
   ]
 
   return (
-    <nav className="navbar-links">
+    <nav className="navbar-links" aria-label="Navigation principale">
       {links.map(({ label, to, icon: Icon }) => (
         <NavLink
-          key={to}
+          key={label}
           to={to}
-          end
+          end={to === '/'}
+          onClick={() => dispatch({ type: 'CLOSE_NAVIGATION' })}
           className={({ isActive }) =>
             `navbar-link ${isActive ? 'active' : ''}`
           }

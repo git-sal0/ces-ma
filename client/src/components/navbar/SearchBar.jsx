@@ -1,16 +1,20 @@
-
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { Search } from 'lucide-react'
+import { useNavigation } from '../../context/useNavigation'
 
 function SearchBar() {
   const [searchValue, setSearchValue] = useState('')
+  const navigate = useNavigate()
+  const { dispatch } = useNavigation()
 
   function handleSearch(event) {
     event.preventDefault()
+    const query = searchValue.trim()
+    if (!query) return
 
-    if (!searchValue.trim()) return
-
-    console.log('Recherche :', searchValue)
+    dispatch({ type: 'CLOSE_NAVIGATION' })
+    navigate(`/recherche?q=${encodeURIComponent(query)}`)
   }
 
   return (

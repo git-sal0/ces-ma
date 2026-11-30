@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 
 import { NavigationProvider } from '../context/NavigationProvider'
@@ -13,7 +14,12 @@ import '../css/Navbar.css'
 
 function NavbarContent() {
   const { state, dispatch } = useNavigation()
+  const { pathname } = useLocation()
   const navbarRef = useRef(null)
+
+  useEffect(() => {
+    dispatch({ type: 'CLOSE_NAVIGATION' })
+  }, [pathname, dispatch])
 
   useEffect(() => {
     function handleOutsideClick(event) {
@@ -48,17 +54,11 @@ function NavbarContent() {
         <button
           type="button"
           className="navbar-toggle"
-          aria-label="Ouvrir le menu"
+          aria-label={state.mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
           aria-expanded={state.mobileMenuOpen}
-          onClick={() =>
-            dispatch({ type: 'TOGGLE_MOBILE' })
-          }
+          onClick={() => dispatch({ type: 'TOGGLE_MOBILE' })}
         >
-          {state.mobileMenuOpen ? (
-            <X size={23} />
-          ) : (
-            <Menu size={23} />
-          )}
+          {state.mobileMenuOpen ? <X size={23} /> : <Menu size={23} />}
         </button>
 
         <div
