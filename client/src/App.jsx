@@ -1,24 +1,31 @@
 import { Routes, Route } from 'react-router-dom'
-import Navbar from './components/Navbar'   // NEW
-import Footer from './components/Footer'   // NEW
+import Navbar from './components/Navbar'
+import Footer from './components/Footer'
 import Home from './pages/Home'
-import Login from './pages/Login'     // NEW
-import About from './pages/About'     // NEW
-import Contact from './pages/Contact' // NEW
+import Login from './pages/Login'
+import About from './pages/About'
+import Contact from './pages/Contact'
+
 function App() {
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}> {/* NEW */}
-      <Navbar /> {/* NEW */}
+    <div style={{
+      minHeight: '100vh',
+      display: 'flex',
+      flexDirection: 'column'
+    }}>
+      <Navbar />
+
       <main style={{ flex: 1 }}>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />       {/* NEW */}
-        <Route path="/about" element={<About />} />       {/* NEW */}
-        <Route path="/contact" element={<Contact />} />   {/* NEW */}
-       </Routes>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
       </main>
-      <Footer /> {/* NEW */}
-  /*  </div>
+
+      <Footer />
+    </div>
   )
 }
 
