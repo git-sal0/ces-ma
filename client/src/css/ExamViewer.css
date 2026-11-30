@@ -1,0 +1,263 @@
+.exam-viewer,
+.exam-viewer *,
+.exam-viewer *::before,
+.exam-viewer *::after {
+  box-sizing: border-box;
+}
+
+.exam-viewer {
+  --ev-blue: #1554d1;
+  --ev-primary: #1760dc;
+  --ev-primary-dark: #1649bc;
+  --ev-navy: #14264d;
+  --ev-muted: #53627e;
+  --ev-subtle: #63718b;
+  --ev-border: #e8edf7;
+  --ev-surface: #ffffff;
+  --ev-tint: #f4f8ff;
+  --ev-hover: #eef4ff;
+
+  max-width: 1280px;
+  width: calc(100% - 64px);
+  margin: 0 auto;
+  padding: 28px 0 64px;
+  color: var(--ev-navy);
+  font-family: 'Vazir', sans-serif;
+}
+
+.exam-state {
+  padding: 48px 16px;
+  text-align: center;
+  color: var(--ev-muted);
+}
+
+.exam-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  color: var(--ev-blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.exam-back:hover {
+  text-decoration: underline;
+}
+
+.exam-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 20px;
+  font-size: 0.875rem;
+  color: var(--ev-subtle);
+}
+
+.exam-breadcrumb a {
+  color: var(--ev-blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.exam-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.exam-dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(290px, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.exam-col-main,
+.exam-col-side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.exam-section {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.exam-panel {
+  background: var(--ev-surface);
+  border: 1px solid var(--ev-border);
+  border-radius: 14px;
+  padding: 20px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.exam-panel > h2,
+.exam-section > h2 {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ev-navy);
+}
+
+.exam-header h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--ev-navy);
+}
+
+.exam-description {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ev-muted);
+}
+
+.exam-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.exam-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--ev-primary);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.exam-btn svg {
+  flex-shrink: 0;
+}
+
+.exam-btn-primary {
+  background: var(--ev-primary);
+  color: #ffffff;
+}
+
+.exam-btn-primary:hover {
+  background: var(--ev-primary-dark);
+  border-color: var(--ev-primary-dark);
+}
+
+.exam-btn-outline {
+  background: var(--ev-surface);
+  color: var(--ev-blue);
+}
+
+.exam-btn-outline:hover {
+  background: var(--ev-hover);
+}
+
+.exam-meta-list {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 0.875rem;
+}
+
+.exam-meta-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--ev-border);
+}
+
+.exam-meta-list > div:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.exam-meta-list dt {
+  color: var(--ev-subtle);
+}
+
+.exam-meta-list dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ev-navy);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.exam-cloud-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.exam-cloud-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--ev-border);
+  background: var(--ev-tint);
+  color: var(--ev-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.exam-cloud-list a span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.exam-cloud-list a:hover {
+  background: var(--ev-hover);
+  border-color: #c8daf8;
+}
+
+@media (max-width: 960px) {
+  .exam-dashboard {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 650px) {
+  .exam-viewer {
+    width: calc(100% - 32px);
+    padding: 18px 0 40px;
+  }
+
+  .exam-panel {
+    padding: 16px;
+  }
+
+  .exam-btn {
+    padding: 10px 14px;
+    font-size: 0.85rem;
+  }
+}
