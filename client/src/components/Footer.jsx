@@ -1,39 +1,72 @@
-import { Link } from 'react-router-dom'
-import { GraduationCap } from 'lucide-react'
-import '../css/Footer.css'
 
-const footerLinks = [
-  { label: 'Accueil', to: '/' },
-  { label: 'À propos', to: '/about' },
-  { label: 'Contact', to: '/contact' },
-  { label: 'Connexion', to: '/login' },
-]
+import { Link } from 'react-router-dom'
+import '../css/Footer.css'
 
 function Footer() {
   return (
     <footer className="footer">
-      <div className="footer-inner">
-        <div className="footer-brand">
-          <GraduationCap size={22} />
-          <span>CES.ma</span>
+
+      <div className="footer-main">
+
+        {/* IDENTITÉ */}
+        <div className="footer-brand-section">
+          <Link to="/" className="footer-brand">
+            <span className="footer-logo">🎓</span>
+            <span>CES.ma</span>
+          </Link>
+
+          <h3 className="footer-slogan">
+            Ensemble vers la réussite
+          </h3>
+
+          <p className="footer-description">
+            La plateforme qui vous accompagne dans la préparation
+            des concours des grandes écoles universitaires marocaines.
+          </p>
         </div>
 
-        <p className="footer-text">
-          Archive des concours des écoles supérieures du Maroc.
-        </p>
+        {/* LIENS UTILES */}
+        <div className="footer-column">
+          <h3>Liens utiles</h3>
+          <ul>
+            <li><Link to="/">Accueil</Link></li>
+            <li><Link to="/schools">Écoles</Link></li>
+            <li><Link to="/concours">Concours</Link></li>
+            <li><Link to="/resources">Ressources</Link></li>
+          </ul>
+        </div>
 
-        <nav className="footer-links">
-          {footerLinks.map((link) => (
-            <Link key={link.to} to={link.to}>
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+        {/* À PROPOS */}
+        <div className="footer-column">
+          <h3>À propos</h3>
+          <ul>
+            <li><Link to="/about">Notre mission</Link></li>
+            <li><Link to="/faq">FAQ</Link></li>
+            <li><Link to="/contact">Contact</Link></li>
+          </ul>
+        </div>
 
-        <p className="footer-copy">
-          © {new Date().getFullYear()} CES.ma — Tous droits réservés
+        {/* RÉSEAUX SOCIAUX */}
+        <div className="footer-social-section">
+          <h3>Suivez-nous</h3>
+
+          <div className="footer-socials">
+            <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">Facebook</a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="https://twitter.com/" target="_blank" rel="noreferrer">Twitter</a>
+          </div>
+        </div>
+
+      </div>
+
+      {/* COPYRIGHT */}
+      <div className="footer-bottom">
+        <p>
+          © {new Date().getFullYear()} CES.ma — Tous droits réservés.
         </p>
       </div>
+
     </footer>
   )
 }

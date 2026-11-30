@@ -1,3 +1,820 @@
+
+/* =====================================================
+   CES.ma - HOME PAGE
+   Version harmonisée avec la maquette de référence
+===================================================== */
+
+/* ================= GLOBAL ================= */
+
+.home-page {
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #fff;
+  color: #172747;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.home-page *,
+.home-page *::before,
+.home-page *::after {
+  box-sizing: border-box;
+}
+
+.home-container {
+  width: 91%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+
+/* =====================================================
+   1. HERO SECTION
+===================================================== */
+
+.home-hero {
+  position: relative;
+  width: 100%;
+  height: clamp(235px, 23.6vw, 390px);
+
+  display: flex;
+  align-items: center;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(244, 248, 255, 0.99) 0%,
+      rgba(244, 248, 255, 0.97) 25%,
+      rgba(244, 248, 255, 0.89) 40%,
+      rgba(244, 248, 255, 0.42) 57%,
+      rgba(244, 248, 255, 0.04) 76%
+    ),
+    url('/images/hero-casablanca.jpg');
+
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.hero-overlay {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 20px 7.7%;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 490px;
+}
+
+/* Hero badge */
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 6px 11px;
+  margin-bottom: 10px;
+
+  background: #fff0dc;
+  color: #34415a;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+  font-weight: 650;
+}
+
+/* Hero title */
+
+.hero-content h1 {
+  margin: 0 0 15px;
+
+  color: #172747;
+
+  font-size: clamp(32px, 3.4vw, 44px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -1px;
+
+  text-align: left;
+}
+
+.hero-content h1 span {
+  position: relative;
+  color: #2160dc;
+}
+
+.hero-content h1 span::after {
+  content: '';
+
+  position: absolute;
+  left: 5%;
+  bottom: -6px;
+
+  width: 90%;
+  height: 3px;
+
+  background: #ffbd4a;
+  border-radius: 50%;
+
+  transform: rotate(-5deg);
+}
+
+/* Hero description */
+
+.hero-description {
+  max-width: 410px;
+
+  margin: 18px 0 !important;
+
+  color: #172747;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+
+  text-align: left;
+}
+
+/* Hero buttons */
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.hero-btn {
+  min-height: 40px;
+  padding: 0 17px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  border-radius: 25px;
+
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: all 0.25s ease;
+}
+
+.primary-btn {
+  background: #2160dc;
+  color: #fff;
+
+  box-shadow: 0 3px 9px rgba(33, 96, 220, 0.2);
+}
+
+.primary-btn:hover {
+  background: #174bb7;
+  transform: translateY(-2px);
+}
+
+.secondary-btn {
+  background: #fff;
+  color: #172747;
+  border: 1.5px solid #2160dc;
+}
+
+.secondary-btn:hover {
+  background: #eaf1ff;
+  transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   2. FEATURES SECTION
+===================================================== */
+
+.home-features {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+
+  padding: 15px 0 21px;
+}
+
+.feature-card {
+  min-width: 0;
+  min-height: 76px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 11px 13px;
+
+  background: #fff;
+  border: 1px solid #e8edf6;
+  border-radius: 13px;
+
+  box-shadow: 0 3px 12px rgba(25, 45, 85, 0.07);
+
+  transition: all 0.25s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(25, 45, 85, 0.12);
+}
+
+/* Feature icons */
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+}
+
+.feature-icon.blue {
+  background: #e1edff;
+  color: #2170dc;
+}
+
+.feature-icon.purple {
+  background: #f0e5ff;
+  color: #9144e8;
+}
+
+.feature-icon.green {
+  background: #d9f5e9;
+  color: #20b87c;
+}
+
+.feature-icon.orange {
+  background: #fff0df;
+  color: #ff9b36;
+}
+
+/* Feature text */
+
+.feature-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.feature-info h3 {
+  margin: 0 0 5px;
+
+  color: #172747;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.feature-info p {
+  margin: 0;
+
+  color: #63718a;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+/* Feature arrow */
+
+.feature-arrow {
+  width: 23px;
+  height: 23px;
+  min-width: 23px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: #edf3ff;
+  color: #2160dc;
+}
+
+
+/* =====================================================
+   3. POPULAR SCHOOLS
+===================================================== */
+
+.popular-schools {
+  padding: 0 0 21px;
+}
+
+/* Section heading */
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 14px;
+}
+
+.section-heading h2 {
+  position: relative;
+
+  margin: 0;
+  padding-left: 13px;
+
+  color: #172747;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.section-heading h2::before {
+  content: '';
+
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+
+  width: 4px;
+
+  border-radius: 5px;
+  background: #2160dc;
+}
+
+/* View all */
+
+.view-all {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  color: #2160dc;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: all 0.2s ease;
+}
+
+.view-all:hover {
+  color: #123c9b;
+  gap: 9px;
+}
+
+/* Schools container */
+
+.schools-container {
+  position: relative;
+  width: 100%;
+}
+
+/* Schools grid */
+
+.schools-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+
+  width: 100%;
+
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+
+  scrollbar-width: none;
+}
+
+.schools-grid::-webkit-scrollbar {
+  display: none;
+}
+
+/* School card */
+
+.school-card {
+  position: relative;
+  display: block;
+
+  min-width: 0;
+  height: 105px;
+
+  overflow: hidden;
+  border-radius: 9px;
+
+  text-decoration: none;
+  scroll-snap-align: start;
+
+  box-shadow: 0 3px 8px rgba(15, 30, 60, 0.14);
+
+  transition: box-shadow 0.25s ease;
+}
+
+.school-card:hover {
+  box-shadow: 0 6px 15px rgba(15, 30, 60, 0.2);
+}
+
+/* School images */
+
+.school-card img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 0.4s ease;
+}
+
+.school-card:hover img {
+  transform: scale(1.07);
+}
+
+/* School overlay */
+
+.school-card-overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  padding: 11px;
+
+  background: linear-gradient(
+    to top,
+    rgba(10, 20, 40, 0.78) 0%,
+    rgba(10, 20, 40, 0.15) 60%,
+    transparent 100%
+  );
+}
+
+.school-card-overlay h3 {
+  margin: 0;
+
+  color: #fff;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+/* School arrow */
+
+.school-arrow {
+  width: 23px;
+  height: 23px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.38);
+  color: #fff;
+}
+
+/* Carousel navigation */
+
+.school-nav {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #fff;
+  color: #2160dc;
+
+  cursor: pointer;
+  transform: translateY(-50%);
+
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.16);
+}
+
+.school-nav.previous {
+  left: -14px;
+}
+
+.school-nav.next {
+  right: -14px;
+}
+
+.school-nav:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+/* =====================================================
+   4. CTA SECTION
+===================================================== */
+
+.home-cta {
+  position: relative;
+
+  width: 100%;
+  min-height: 64px;
+
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  padding: 10px 20px 10px 30px;
+  margin: 0 0 15px;
+
+  overflow: hidden;
+  border-radius: 14px;
+
+  background: linear-gradient(
+    110deg,
+    #2875f0 0%,
+    #1d5bd0 55%,
+    #1649bb 100%
+  );
+
+  color: #fff;
+}
+
+/* Trophy */
+
+.cta-icon {
+  position: relative;
+  z-index: 2;
+
+  min-width: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* CTA content */
+
+.cta-content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+}
+
+.cta-content h2 {
+  margin: 0 0 4px;
+
+  color: #fff;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.cta-content p {
+  margin: 0;
+
+  color: #e7efff;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Decoration */
+
+.cta-decoration {
+  position: absolute;
+  left: 62%;
+  top: 50%;
+
+  color: rgba(0, 220, 255, 0.24);
+
+  transform: translateY(-50%);
+}
+
+/* CTA button */
+
+.cta-button {
+  position: relative;
+  z-index: 2;
+
+  min-height: 40px;
+  padding: 0 19px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  border-radius: 25px;
+
+  background: #fff;
+  color: #1753c5;
+
+  font-size: 11px;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: all 0.25s ease;
+}
+
+.cta-button:hover {
+  background: #eaf1ff;
+  transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   5. RESPONSIVE - TABLETS
+===================================================== */
+
+@media (max-width: 1000px) {
+
+  .home-container {
+    width: 94%;
+  }
+
+  .home-features {
+    gap: 10px;
+  }
+
+  .feature-card {
+    padding: 9px;
+    gap: 8px;
+  }
+
+  .feature-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+  }
+
+  .feature-info h3 {
+    font-size: 11px;
+  }
+
+  .feature-info p {
+    font-size: 10px;
+  }
+
+  .schools-grid {
+    grid-template-columns: repeat(4, 210px);
+  }
+
+  .school-card {
+    height: 110px;
+  }
+
+}
+
+
+/* =====================================================
+   6. RESPONSIVE - MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+  .home-container {
+    width: 92%;
+  }
+
+  /* Hero */
+
+  .home-hero {
+    height: 390px;
+    background-position: 65% center;
+  }
+
+  .hero-overlay {
+    padding: 25px 6%;
+    background: rgba(246, 249, 255, 0.82);
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-content h1 {
+    font-size: 29px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-btn {
+    min-height: 40px;
+  }
+
+  /* Features */
+
+  .home-features {
+    grid-template-columns: 1fr;
+    gap: 11px;
+    padding: 15px 0 20px;
+  }
+
+  .feature-card {
+    min-height: 75px;
+    padding: 12px;
+  }
+
+  .feature-info h3 {
+    font-size: 12px;
+  }
+
+  .feature-info p {
+    font-size: 11px;
+  }
+
+  /* Schools */
+
+  .section-heading h2 {
+    font-size: 16px;
+  }
+
+  .view-all {
+    font-size: 10px;
+  }
+
+  .schools-grid {
+    grid-template-columns: repeat(4, 82%);
+    gap: 12px;
+  }
+
+  .school-card {
+    height: 145px;
+  }
+
+  .school-card-overlay h3 {
+    font-size: 13px;
+  }
+
+  /* CTA */
+
+  .home-cta {
+    flex-wrap: wrap;
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .cta-content {
+    min-width: 65%;
+  }
+
+  .cta-content h2 {
+    font-size: 15px;
+  }
+
+  .cta-content p {
+    font-size: 11px;
+  }
+
+  .cta-decoration {
+    display: none;
+  }
+
+  .cta-button {
+    width: 100%;
+  }
+
+}
+
+
+/* =====================================================
+   7. SMALL MOBILE
+===================================================== */
+
+@media (max-width: 380px) {
+
+  .hero-content h1 {
+    font-size: 25px;
+  }
+
+  .hero-btn {
+    font-size: 10px;
+    padding: 0 12px;
+  }
+
+  .section-heading h2 {
+    font-size: 14px;
+  }
+
+  .feature-card {
+    gap: 9px;
+  }
+
+=======
 .home-page {
   --home-blue: #1554d1;
   --home-navy: #14264d;
