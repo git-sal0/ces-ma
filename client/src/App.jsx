@@ -6,13 +6,15 @@ import Login from './pages/Login'
 import About from './pages/About'
 import Contact from './pages/Contact'
 import ExamViewer from './pages/ExamViewer'
+import ExamList from './pages/ExamList'
+import CityExamList from './pages/CityExamList'
+import SchoolCities from './pages/SchoolCities'
 import AdminPage from './pages/AdminPage'
 import AdminLoginPage from './pages/AdminLoginPage'
 
 function App() {
   const { pathname } = useLocation()
 
-  // Admin has its own layout (sidebar): no public Navbar or Footer here.
   if (pathname.startsWith('/admin')) {
     return (
       <Routes>
@@ -32,6 +34,9 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/exams/:examId" element={<ExamViewer />} />
+          <Route path="/recherche" element={<SchoolCities />} />
+          <Route path="/etablissement/:schoolId" element={<ExamList />} />
+          <Route path="/etablissement/:schoolId/:cityId" element={<CityExamList />} />
         </Routes>
       </main>
       <Footer />

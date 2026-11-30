@@ -1,0 +1,172 @@
+
+.exam-list-page {
+  min-height: 100vh;
+  padding: 40px 7%;
+  background: var(--bg);
+}
+
+.exam-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.exam-back-link:hover {
+  color: var(--primary-hover);
+}
+
+.exam-header {
+  background: var(--primary);
+  color: var(--text-on-primary);
+  padding: 35px;
+  border-radius: 14px;
+  margin-bottom: 35px;
+}
+
+.exam-header h1 {
+  margin-bottom: 10px;
+}
+
+.exam-header p {
+  margin: 0;
+}
+
+.exam-section-title {
+  color: var(--text);
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.city-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.city-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 22px;
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition: 0.2s ease;
+}
+
+.city-item svg:first-child {
+  color: var(--primary);
+}
+
+.city-item svg:last-child {
+  margin-left: auto;
+}
+
+.city-item:hover {
+  border-color: var(--primary);
+  transform: translateX(4px);
+}
+
+.theme-encg {
+  --school-color: #D97706;
+}
+
+.theme-ensa {
+  --school-color: #16A34A;
+}
+
+.theme-ensias {
+  --school-color: #7C3AED;
+}
+
+.theme-ehtp {
+  --school-color: #0891B2;
+}
+
+.theme-est {
+  --school-color: #DB2777;
+}
+
+.theme-fst {
+  --school-color: #CA8A04;
+}
+
+.theme-ensam {
+  --school-color: #0D9488;
+}
+
+.theme-inpt {
+  --school-color: #4F46E5;
+}
+
+.theme-iscae {
+  --school-color: #E11D48;
+}
+
+.theme-iav {
+  --school-color: #64748B;
+}
+
+.theme-medecine {
+  --school-color: #DC2626;
+}
+
+.theme-pharmacie {
+  --school-color: #9333EA;
+}
+
+/* Hero de l'établissement */
+.exam-list-page .exam-header {
+  background: var(--school-color);
+}
+
+/* Couleurs par établissement */
+.exam-list-page {
+  --school-color: #173B75;
+}
+
+.exam-list-page.theme-encg { --school-color: #D97706; }
+.exam-list-page.theme-ensa { --school-color: #16A34A; }
+.exam-list-page.theme-ensias { --school-color: #7C3AED; }
+.exam-list-page.theme-ehtp { --school-color: #0891B2; }
+.exam-list-page.theme-est { --school-color: #DB2777; }
+.exam-list-page.theme-fst { --school-color: #CA8A04; }
+.exam-list-page.theme-ensam { --school-color: #0D9488; }
+.exam-list-page.theme-inpt { --school-color: #4F46E5; }
+.exam-list-page.theme-iscae { --school-color: #E11D48; }
+.exam-list-page.theme-iav { --school-color: #64748B; }
+.exam-list-page.theme-medecine { --school-color: #DC2626; }
+.exam-list-page.theme-pharmacie { --school-color: #9333EA; }
+
+/* Header */
+.exam-list-page .exam-header {
+  background: var(--school-color);
+}
+
+/* Titres et icônes */
+.exam-list-page .exam-section-title,
+.exam-list-page .city-item > svg {
+  color: var(--school-color);
+}
+
+/* Cartes des villes */
+.exam-list-page .city-item {
+  border-color: var(--school-color);
+}
+
+.exam-list-page .city-item:hover {
+  background: var(--school-color);
+  color: white;
+}
+
+/* Lien retour */
+.exam-list-page .exam-back-link {
+  color: var(--school-color);
+}

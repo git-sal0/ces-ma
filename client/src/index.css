@@ -1,17 +1,17 @@
 :root {
   font-family: 'Vazir', sans-serif !important;
   /* Green scale (single hue, light to dark) */
-  --green-50:  #f4fbf7;
-  --green-100: #e3f5ea;
-  --green-200: #c5ebd4;
-  --green-300: #9cdab6;
-  --green-400: #6cc496;
-  --green-500: #43aa77;
-  --green-600: #2e8d5f;
-  --green-700: #247049;
-  --green-800: #1e5a3c;
-  --green-900: #184730;
-  --green-950: #0f2f20;
+  --green-50:  #f4f8ff;
+  --green-100: #e4eeff;
+  --green-200: #c7dafc;
+  --green-300: #9dbcf8;
+  --green-400: #6c97f0;
+  --green-500: #4574e2;
+  --green-600: #2f5bc9;
+  --green-700: #254aa5;
+  --green-800: #1f3b82;
+  --green-900: #1a3068;
+  --green-950: #101d40;
 
   --primary: var(--green-700);
   --primary-hover: var(--green-800);
@@ -84,9 +84,8 @@
   --slate-500: #64748b;
   --slate-600: #475569;
   --slate-700: #334155;
-  --slate-800: #1e293b;
-
-  --shadow: 0 2px 8px rgba(15, 47, 32, 0.06);
+  --slate-800: #1e293b;  
+  --shadow: 0 2px 8px rgba(16, 29, 64, 0.06);
   --radius: 8px;
   .error-message {
   background: var(--error-soft);
