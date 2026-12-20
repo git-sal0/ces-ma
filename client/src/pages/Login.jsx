@@ -5,6 +5,7 @@ import {
   GraduationCap, Lock, Mail, ShieldCheck, Sparkles, User,
 } from 'lucide-react'
 import loginImage from '../assets/login.png'
+import { login as apiLogin, register as apiRegister } from '../services/authService'
 
 /* ---------- Utilitaires ---------- */
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -373,16 +374,13 @@ export default function Login() {
         email: validateEmail(login.email),
         password: login.password ? '' : 'Le mot de passe est obligatoire.',
       }),
-      () => {
-        const user = getUsers().find((u) => sameEmail(u.email, login.email))
-        if (!user) return notify('Aucun compte trouvé avec cette adresse e-mail. Veuillez d’abord créer un compte.')
-        if (user.password !== login.password) return notify('Mot de passe incorrect. Veuillez réessayer.')
-
-        const session = JSON.stringify({ fullName: user.fullName, email: user.email })
-        // « Se souvenir de moi » => session persistante, sinon effacée à la fermeture de l’onglet
-        const store = login.remember ? localStorage : sessionStorage
-        store.setItem(SESSION_KEY, session)
-        navigate('/')
+      async () => {
+        try {
+          await apiLogin({ email: login.email.trim(), password: login.password })
+          navigate('/')
+        } catch (err) {
+          notify(err.message || 'Une erreur est survenue. Veuillez réessayer.')
+        }
       },
       'Une erreur est survenue. Veuillez réessayer.',
     )
@@ -397,25 +395,13 @@ export default function Login() {
         password: signup.password.length < 8 ? 'Le mot de passe doit contenir au moins 8 caractères.' : '',
         confirmPassword: signup.confirmPassword !== signup.password ? 'Les mots de passe ne correspondent pas.' : '',
       }),
-      () => {
-        const users = getUsers()
-        if (users.some((u) => sameEmail(u.email, signup.email))) {
-          return notify('Un compte existe déjà avec cette adresse e-mail. Veuillez vous connecter.')
+      async () => {
+        try {
+          await apiRegister({ name: signup.fullName.trim(), email: signup.email.trim(), password: signup.password })
+          navigate('/')
+        } catch (err) {
+          notify(err.message || 'Impossible d’enregistrer votre compte. Veuillez réessayer.')
         }
-
-        const newUser = {
-          id: Date.now(),
-          fullName: signup.fullName.trim(),
-          email: signup.email.trim().toLowerCase(),
-          password: signup.password,
-        }
-        saveUsers([...users, newUser])
-
-        setLogin({ email: newUser.email, password: '', remember: false })
-        setSignup({ fullName: '', email: '', password: '', confirmPassword: '' })
-        setErrors({})
-        setView('login')
-        notify('Votre compte a été créé avec succès ! Vous pouvez maintenant vous connecter.', true)
       },
       'Impossible d’enregistrer votre compte. Veuillez réessayer.',
     )

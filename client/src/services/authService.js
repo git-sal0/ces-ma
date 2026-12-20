@@ -1,7 +1,29 @@
-import { users } from '../data/mockData'
+import { api, USER_TOKEN_KEY } from './api'
 
-// Fake logged-in utilisateur. Return null ici pour tester le "not logged in" statu.
-// apres: GET /api/auth/me
+export async function login({ email, password }) {
+  const { token, user } = await api('/api/auth/login', { method: 'POST', body: { email, password } })
+  localStorage.setItem(USER_TOKEN_KEY, token)
+  return user
+}
+
+export async function register({ name, email, password }) {
+  const { token, user } = await api('/api/auth/register', { method: 'POST', body: { nom: name, email, password } })
+  localStorage.setItem(USER_TOKEN_KEY, token)
+  return user
+}
+
+export function logout() {
+  localStorage.removeItem(USER_TOKEN_KEY)
+}
+
+// Returns null when nobody is logged in.
 export async function getCurrentUser() {
-  return users[0]
+  if (!localStorage.getItem(USER_TOKEN_KEY)) return null
+  try {
+    const { user } = await api('/api/auth/me')
+    return user
+  } catch {
+    localStorage.removeItem(USER_TOKEN_KEY)
+    return null
+  }
 }

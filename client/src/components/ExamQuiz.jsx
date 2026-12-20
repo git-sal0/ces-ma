@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
-import { CircleCheck, CircleX, RotateCcw } from 'lucide-react'
-import { getQuizByExamId } from '../services/examService'
+import { CircleCheck, CircleX, RotateCcw, Sparkles, LoaderCircle } from 'lucide-react'
+import { getQuizByExamId, generateQuiz } from '../services/examService'
 import '../css/ExamQuiz.css'
 
 // Use key={examId} when rendering, so the quiz resets when the exam changes
 function ExamQuiz({ examId }) {
   const [quiz, setQuiz] = useState(null)
   const [status, setStatus] = useState('loading') // loading | ready | error
+  const [generating, setGenerating] = useState(false)
+  const [generateError, setGenerateError] = useState('')
   const [current, setCurrent] = useState(0)
   const [selected, setSelected] = useState(null)
   const [validated, setValidated] = useState(false)
@@ -39,13 +41,49 @@ function ExamQuiz({ examId }) {
     setFinished(false)
   }
 
+  async function handleGenerate() {
+    setGenerating(true)
+    setGenerateError('')
+    try {
+      const data = await generateQuiz(examId)
+      restart()
+      setQuiz(data)
+    } catch (err) {
+      setGenerateError(err.message || 'La génération du quiz a échoué')
+    } finally {
+      setGenerating(false)
+    }
+  }
+
   if (status === 'loading') return <p className="quiz-info">Chargement du quiz...</p>
   if (status === 'error') return <p className="error-message">Impossible de charger le quiz.</p>
 
-  if (!quiz) {
+  if (!quiz || !quiz.questions?.length) {
     return (
       <div className="quiz-card quiz-empty">
-        <p>Aucun quiz disponible pour ce sujet.</p>
+        <p>Aucun quiz pour ce sujet pour le moment.</p>
+
+        <button
+          type="button"
+          className="quiz-btn quiz-btn-primary"
+          disabled={generating}
+          onClick={handleGenerate}
+        >
+          {generating ? (
+            <>
+              <LoaderCircle size={16} className="quiz-spin" /> Lecture du sujet en cours...
+            </>
+          ) : (
+            <>
+              <Sparkles size={16} /> Générer un quiz avec l’IA
+            </>
+          )}
+        </button>
+
+        {generating && (
+          <p className="quiz-hint">L’IA lit le PDF, cela peut prendre une minute environ.</p>
+        )}
+        {generateError && <p className="error-message">{generateError}</p>}
       </div>
     )
   }
@@ -109,7 +147,7 @@ function ExamQuiz({ examId }) {
           else if (index === selected) state = 'selected'
 
           return (
-            <li key={option}>
+            <li key={index}>
               <button
                 type="button"
                 className={`quiz-option ${state}`}

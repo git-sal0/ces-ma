@@ -1,113 +1,74 @@
-
+import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { ArrowLeft, MapPin, ChevronRight } from 'lucide-react'
+import { getSchoolsByType } from '../services/examService'
+import { slugify } from '../services/catalogService'
+import { typeMeta } from '../data/schoolTypes'
 import '../css/ExamList.css'
 
-const schools = {
-  encg: {
-    name: 'ENCG',
-    colorClass: 'theme-encg',
-    cities: ['Agadir', 'Casablanca', 'Settat', 'Tanger', 'Marrakech', 'Oujda', 'El Jadida', 'Fès', 'Kénitra', 'Béni Mellal', 'Dakhla']
-  },
-  ensa: {
-    name: 'ENSA',
-    colorClass: 'theme-ensa',
-    cities: ['Agadir', 'Al Hoceima', 'Fès', 'Kenitra', 'Marrakech', 'Oujda', 'Safi', 'Tanger', 'Tétouan']
-  },
-  ensias: {
-    name: 'ENSIAS',
-    colorClass: 'theme-ensias',
-    cities: ['Rabat']
-  },
-  ehtp: {
-    name: 'EHTP',
-    colorClass: 'theme-ehtp',
-    cities: ['Casablanca']
-  },
-  est: {
-    name: 'EST',
-    colorClass: 'theme-est',
-    cities: ['Agadir', 'Casablanca', 'Fès', 'Meknès', 'Oujda', 'Salé', 'Safi']
-  },
-  fst: {
-    name: 'FST',
-    colorClass: 'theme-fst',
-    cities: ['Béni Mellal', 'Errachidia', 'Fès', 'Marrakech', 'Mohammedia', 'Settat', 'Tanger']
-  },
-  ensam: {
-    name: 'ENSAM',
-    colorClass: 'theme-ensam',
-    cities: ['Casablanca', 'Meknès', 'Rabat']
-  },
-  inpt: {
-    name: 'INPT',
-    colorClass: 'theme-inpt',
-    cities: ['Rabat']
-  },
-  iscae: {
-    name: 'ISCAE',
-    colorClass: 'theme-iscae',
-    cities: ['Casablanca', 'Rabat']
-  },
-  iav: {
-    name: 'IAV Hassan II',
-    colorClass: 'theme-iav',
-    cities: ['Rabat']
-  },
-  medecine: {
-    name: 'Faculté de Médecine',
-    colorClass: 'theme-medecine',
-    cities: ['Agadir', 'Casablanca', 'Fès', 'Marrakech', 'Oujda', 'Rabat', 'Tanger']
-  },
-  pharmacie: {
-    name: 'Faculté de Pharmacie',
-    colorClass: 'theme-pharmacie',
-    cities: ['Casablanca', 'Rabat']
-  },
-}
-
+// The key resets the state when the URL changes to another school type
 function ExamList() {
   const { schoolId } = useParams()
-  const school = schools[schoolId]
+  return <TypePage key={schoolId} typeSlug={schoolId} />
+}
 
-  if (!school) {
-    return <div className="exam-list-page">Établissement introuvable.</div>
-  }
+function TypePage({ typeSlug }) {
+  const [schools, setSchools] = useState([])
+  const [status, setStatus] = useState('loading') // loading | ready | error
+  const [errorMessage, setErrorMessage] = useState('')
+
+  useEffect(() => {
+    let cancelled = false
+    getSchoolsByType(typeSlug)
+      .then((data) => {
+        if (cancelled) return
+        setSchools(data)
+        setStatus('ready')
+      })
+      .catch((err) => {
+        if (cancelled) return
+        setErrorMessage(err.message || 'Une erreur est survenue')
+        setStatus('error')
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [typeSlug])
+
+  if (status === 'loading') return <div className="exam-list-page">Chargement...</div>
+  if (status === 'error') return <div className="exam-list-page">{errorMessage}</div>
+  if (schools.length === 0) return <div className="exam-list-page">Établissement introuvable.</div>
+
+  const meta = typeMeta(typeSlug, schools[0].type)
 
   return (
-    <div className={`exam-list-page ${school.colorClass}`}>
+    <div className={`exam-list-page ${meta.theme}`}>
       <Link to="/recherche" className="exam-back-link">
         <ArrowLeft size={18} />
         Retour aux établissements
       </Link>
 
       <div className="exam-header">
-        <h1>{school.name}</h1>
+        <h1>{meta.label}</h1>
         <p>Choisissez une ville pour consulter les anciens concours.</p>
       </div>
 
       <h2 className="exam-section-title">Villes disponibles</h2>
 
       <div className="city-list">
-        {school.cities.map((city) => {
-          const cityId = city
-            .normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, '')
-            .toLowerCase()
-            .replace(/\s+/g, '-')
-
-          return (
-            <Link
-              to={`/etablissement/${schoolId}/${cityId}`}
-              className="city-item"
-              key={city}
-            >
-              <MapPin size={23} />
-              <span>{school.name} {city}</span>
-              <ChevronRight size={20} />
-            </Link>
-          )
-        })}
+        {schools.map((school) => (
+          <Link
+            to={`/etablissement/${typeSlug}/${slugify(school.city)}`}
+            className="city-item"
+            key={school._id}
+          >
+            <MapPin size={23} />
+            <span>
+              {meta.label} {school.city}
+            </span>
+            <ChevronRight size={20} />
+          </Link>
+        ))}
       </div>
     </div>
   )

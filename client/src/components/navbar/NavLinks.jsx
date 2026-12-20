@@ -8,9 +8,15 @@ import {
   Info,
   Mail,
   ChevronDown,
+  ChevronRight,
+  MapPin,
+  ArrowRight,
 } from 'lucide-react'
 import { useNavigation } from '../../context/useNavigation'
-import { getFeaturedExams } from '../../services/catalogService'
+import { getSchoolTypes } from '../../services/examService'
+import { slugify } from '../../services/catalogService'
+import { typeMeta } from '../../data/schoolTypes'
+import '../../css/ConcoursMenu.css'
 
 const linksBefore = [
   { label: 'Accueil', to: '/', icon: House },
@@ -24,24 +30,27 @@ const linksAfter = [
   { label: 'Contact', to: '/contact', icon: Mail },
 ]
 
+const plural = (n, word) => `${n} ${word}${n > 1 ? 's' : ''}`
+
 function ConcoursDropdown() {
   const { state, dispatch } = useNavigation()
   const { pathname } = useLocation()
-  const [exams, setExams] = useState(null) // null = not loaded yet
+  const [types, setTypes] = useState(null) // null = not loaded yet
   const [failed, setFailed] = useState(false)
+  const [activeSlug, setActiveSlug] = useState(null)
 
   const open = state.activeDropdown === 'concours'
   const active = pathname.startsWith('/exams')
 
-  // Reload the list each time the menu opens, so new exams show up
+  // Reload each time the menu opens, so new schools show up (the old list stays visible meanwhile)
   useEffect(() => {
     if (!open) return
     let cancelled = false
 
-    getFeaturedExams(6)
+    getSchoolTypes()
       .then((list) => {
         if (cancelled) return
-        setExams(list)
+        setTypes(list)
         setFailed(false)
       })
       .catch(() => {
@@ -57,8 +66,11 @@ function ConcoursDropdown() {
     dispatch({ type: 'CLOSE_NAVIGATION' })
   }
 
+  const items = (types || []).map((t) => ({ ...t, meta: typeMeta(t.slug, t.type) }))
+  const current = items.find((t) => t.slug === activeSlug) || items[0]
+
   return (
-    <div className="navbar-dropdown">
+    <div className="navbar-dropdown cm-wrap">
       <button
         type="button"
         className={`navbar-link navbar-dropdown-toggle ${active || open ? 'active' : ''}`}
@@ -72,28 +84,64 @@ function ConcoursDropdown() {
       </button>
 
       {open && (
-        <div className="navbar-dropdown-menu" id="navbar-concours-menu">
-          {failed && <p className="navbar-dropdown-note">Impossible de charger les concours.</p>}
-          {!failed && exams === null && <p className="navbar-dropdown-note">Chargement...</p>}
-          {!failed && exams?.length === 0 && (
-            <p className="navbar-dropdown-note">Aucun concours pour le moment.</p>
-          )}
+        <div className="cm-panel" id="navbar-concours-menu">
+          {failed && <p className="cm-note">Impossible de charger les établissements. Réessayez dans un instant.</p>}
+          {!failed && types === null && <p className="cm-note">Chargement...</p>}
+          {!failed && types?.length === 0 && <p className="cm-note">Aucun établissement pour le moment.</p>}
 
-          {!failed && exams?.length > 0 && (
-            <ul className="navbar-dropdown-list">
-              {exams.map((exam) => (
-                <li key={exam._id}>
-                  <Link to={`/exams/${exam._id}`} className="navbar-dropdown-item" onClick={close}>
-                    <strong>{exam.schoolName}</strong>
-                    <span>Concours {exam.year}</span>
+          {!failed && current && (
+            <div className="cm-body">
+              <ul className="cm-types" aria-label="Type d’établissement">
+                {items.map((t) => (
+                  <li key={t.slug}>
+                    <button
+                      type="button"
+                      className={`cm-type ${t.slug === current.slug ? 'is-active' : ''}`}
+                      aria-pressed={t.slug === current.slug}
+                      onMouseEnter={() => setActiveSlug(t.slug)}
+                      onFocus={() => setActiveSlug(t.slug)}
+                      onClick={() => setActiveSlug(t.slug)}
+                    >
+                      <span className="cm-type-name">{t.meta.label}</span>
+                      <span className="cm-type-count">{t.count}</span>
+                      <ChevronRight size={14} />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="cm-cities">
+                <div className="cm-cities-head">
+                  <div>
+                    <h3>{current.meta.label}</h3>
+                    <small>{plural(current.cities.length, 'ville')}</small>
+                  </div>
+                  <Link to={`/etablissement/${current.slug}`} className="cm-see-all" onClick={close}>
+                    Voir tout
+                    <ArrowRight size={14} />
                   </Link>
-                </li>
-              ))}
-            </ul>
+                </div>
+
+                <ul className="cm-city-grid">
+                  {current.cities.map((city) => (
+                    <li key={city}>
+                      <Link
+                        to={`/etablissement/${current.slug}/${slugify(city)}`}
+                        className="cm-city"
+                        onClick={close}
+                      >
+                        <MapPin size={14} />
+                        <span>{city}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           )}
 
-          <Link to="/recherche" className="navbar-dropdown-all" onClick={close}>
-            Voir tous les concours
+          <Link to="/recherche" className="cm-footer" onClick={close}>
+            Rechercher un établissement ou un concours
           </Link>
         </div>
       )}

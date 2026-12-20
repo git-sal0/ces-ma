@@ -184,3 +184,6 @@
     grid-template-columns: 1fr;
   }
 }
+.quiz-hint { margin: 10px 0 0; font-size: 13px; color: var(--text-muted, #5b6b82); }
+.quiz-spin { animation: quiz-spin 1s linear infinite; }
+@keyframes quiz-spin { to { transform: rotate(360deg); } }
