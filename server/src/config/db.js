@@ -2,9 +2,12 @@ const mongoose = require('mongoose');
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// Retries because, in Docker, MongoDB can start slower than the server.
 async function connectDB(retries = 15) {
-  const uri = process.env.MONGO_URI || 'mongodb://mongodb:27017/CESMA_db';
+  const uri = process.env.MONGO_URI;
+  if (!uri) {
+    throw new Error('MONGO_URI is required');
+  }
+
   for (let i = 1; i <= retries; i++) {
     try {
       await mongoose.connect(uri, { serverSelectionTimeoutMS: 4000 });
