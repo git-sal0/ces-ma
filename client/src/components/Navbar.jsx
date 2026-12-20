@@ -51,6 +51,11 @@ function NavbarContent() {
       <div className="navbar-inner">
         <Logo />
 
+        {/* Mobile only: the search sits in the first row, next to the logo */}
+        <div className="navbar-mobile-search">
+          <SearchBar />
+        </div>
+
         <button
           type="button"
           className="navbar-toggle"

@@ -1,5 +1,13 @@
 /* NAVBAR GENERAL */
 
+/* width: 100% + padding must not overflow its container */
+.navbar,
+.navbar *,
+.navbar *::before,
+.navbar *::after {
+  box-sizing: border-box;
+}
+
 .navbar {
   position: sticky;
   top: 0;
@@ -66,6 +74,7 @@
   font-family: inherit;
   font-size: 13px;
   font-weight: 600;
+  line-height: 1.25;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -207,6 +216,12 @@
   cursor: pointer;
 }
 
+/* MOBILE SEARCH (first row, mobile only) */
+
+.navbar-mobile-search {
+  display: none;
+}
+
 /* RESPONSIVE */
 
 @media (max-width: 1050px) {
@@ -227,41 +242,85 @@
 
 @media (max-width: 800px) {
   .navbar {
-    height: 62px;
+    height: 60px;
+  }
+
+  /* First row: logo | search | burger */
+  .navbar-inner {
+    padding: 0 14px;
+    gap: 10px;
+  }
+
+  .navbar-logo {
+    font-size: 20px;
+    white-space: nowrap;
+  }
+
+  .navbar-mobile-search {
+    display: block;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .navbar-mobile-search .navbar-search {
+    width: 100%;
+    height: 38px;
+  }
+
+  .navbar-mobile-search .navbar-search input {
+    font-size: 14px; /* 16px would stop iOS zoom, 14px keeps the row compact */
   }
 
   .navbar-toggle {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
   }
 
+  .navbar-toggle:hover {
+    background: #eaf1ff;
+  }
+
+  /* The opened menu */
   .navbar-content {
     display: none;
     position: absolute;
-    top: 62px;
+    top: 60px;
     left: 0;
     right: 0;
-    padding: 18px 20px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 12px 14px 18px;
+    max-height: calc(100vh - 60px);
+    max-height: calc(100dvh - 60px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background: #ffffff;
     border-bottom: 1px solid #edf0f6;
-    box-shadow: 0 10px 20px rgba(15, 35, 75, 0.08);
+    box-shadow: 0 14px 24px rgba(15, 35, 75, 0.1);
   }
 
   .navbar-content.mobile-open {
     display: flex;
-    flex-direction: column;
-    align-items: stretch;
   }
 
   .navbar-links {
     flex-direction: column;
     align-items: stretch;
+    gap: 2px;
   }
 
   .navbar-link {
     width: 100%;
-    padding: 13px;
+    gap: 12px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    font-size: 15px;
   }
 
   .navbar-link.active::after {
@@ -270,6 +329,10 @@
 
   .navbar-dropdown {
     width: 100%;
+  }
+
+  .navbar-dropdown-toggle .navbar-chevron {
+    margin-left: auto;
   }
 
   .dropdown-menu {
@@ -281,30 +344,41 @@
     background: #f7f9ff;
   }
 
+  /* Login at the bottom; the search already lives in the first row */
   .navbar-actions {
     flex-direction: column;
     align-items: stretch;
-    margin-top: 12px;
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid #edf0f6;
   }
 
-  .navbar-search {
-    width: 100%;
-    height: 42px;
+  .navbar-actions .navbar-search {
+    display: none;
   }
 
   .navbar-login {
-    height: 42px;
+    height: 46px;
+    font-size: 14px;
   }
 }
+
+@media (max-width: 380px) {
+  .navbar-logo {
+    font-size: 18px;
+  }
+
+  .navbar-inner {
+    gap: 8px;
+  }
+}
+
 /* ===== Concours dropdown (added) ===== */
 .navbar-dropdown {
   position: relative;
 }
 
 .navbar-dropdown-toggle {
-  background: none;
-  border: 0;
-  font: inherit;
   cursor: pointer;
 }
 

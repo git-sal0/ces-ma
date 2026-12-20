@@ -1,0 +1,303 @@
+/* ==========================================================
+   Navbar "Concours" dropdown
+   All classes use the cm- prefix and are scoped under .cm-panel,
+   so they cannot clash with Navbar.css, Home.css or the pages.
+   ========================================================== */
+
+.cm-wrap {
+  position: relative;
+}
+
+.cm-panel {
+  --cm-navy: #173b75;
+  --cm-primary: var(--primary, #1f5fbf);
+  --cm-text: var(--text, #14233c);
+  --cm-muted: var(--text-muted, #5b6b82);
+  --cm-border: var(--border, #dbe3ee);
+  --cm-tint: var(--blue-50, #eef3fb);
+
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 60;
+  width: min(580px, calc(100vw - 32px));
+  overflow: hidden;
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--cm-border);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(15, 47, 80, 0.16);
+  animation: cm-open 0.16s ease-out;
+}
+
+@keyframes cm-open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Two columns: types | cities ---------- */
+.cm-panel .cm-body {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  min-height: 250px;
+}
+
+/* Types (left) */
+.cm-panel .cm-types {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 340px;
+  margin: 0;
+  padding: 10px;
+  overflow-y: auto;
+  list-style: none;
+  background: var(--cm-tint);
+  border-right: 1px solid var(--cm-border);
+}
+
+.cm-panel .cm-type {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 10px;
+  color: var(--cm-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cm-panel .cm-type-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.cm-panel .cm-type-count {
+  padding: 2px 8px;
+  color: var(--cm-primary);
+  font-size: 11px;
+  font-weight: 700;
+  background: #fff;
+  border-radius: 20px;
+}
+
+.cm-panel .cm-type > svg {
+  flex-shrink: 0;
+  color: var(--cm-muted);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.cm-panel .cm-type:hover,
+.cm-panel .cm-type.is-active {
+  color: var(--cm-primary);
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(15, 47, 80, 0.1);
+}
+
+.cm-panel .cm-type.is-active > svg,
+.cm-panel .cm-type:hover > svg {
+  opacity: 1;
+}
+
+/* Cities (right) */
+.cm-panel .cm-cities {
+  max-height: 340px;
+  padding: 16px 18px 18px;
+  overflow-y: auto;
+}
+
+.cm-panel .cm-cities-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.cm-panel .cm-cities-head h3 {
+  margin: 0;
+  color: var(--cm-navy);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.cm-panel .cm-cities-head small {
+  display: block;
+  margin-top: 2px;
+  color: var(--cm-muted);
+  font-size: 12px;
+}
+
+.cm-panel .cm-see-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  color: var(--cm-primary);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cm-panel .cm-see-all:hover {
+  text-decoration: underline;
+}
+
+.cm-panel .cm-city-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-panel .cm-city {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 10px;
+  color: var(--cm-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--cm-border);
+  border-radius: 10px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.cm-panel .cm-city > svg {
+  flex-shrink: 0;
+  color: var(--cm-primary);
+}
+
+.cm-panel .cm-city > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cm-panel .cm-city:hover {
+  color: var(--cm-primary);
+  background: var(--cm-tint);
+  border-color: #b9cae4;
+}
+
+/* Footer + status messages */
+.cm-panel .cm-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  color: var(--cm-primary);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  background: #fafcff;
+  border-top: 1px solid var(--cm-border);
+}
+
+.cm-panel .cm-footer:hover {
+  background: var(--cm-tint);
+}
+
+.cm-panel .cm-note {
+  margin: 0;
+  padding: 26px 18px;
+  color: var(--cm-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Keyboard focus */
+.cm-panel .cm-type:focus-visible,
+.cm-panel .cm-city:focus-visible,
+.cm-panel .cm-see-all:focus-visible,
+.cm-panel .cm-footer:focus-visible {
+  outline: 2px solid var(--cm-primary);
+  outline-offset: -2px;
+}
+
+/* ---------- Mobile: panel flows inside the open menu ---------- */
+@media (max-width: 800px) {
+  .cm-panel {
+    position: static;
+    width: 100%;
+    margin-top: 8px;
+    box-shadow: none;
+    animation: none;
+  }
+
+  .cm-panel .cm-body {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  /* types become a wrapping row of chips above the cities */
+  .cm-panel .cm-types {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-height: none;
+    border-right: 0;
+    border-bottom: 1px solid var(--cm-border);
+  }
+
+  .cm-panel .cm-types li {
+    flex: 0 0 auto;
+  }
+
+  .cm-panel .cm-type {
+    width: auto;
+    padding: 7px 12px;
+    font-size: 13px;
+    background: #fff;
+    border: 1px solid var(--cm-border);
+    border-radius: 20px;
+  }
+
+  .cm-panel .cm-type > svg,
+  .cm-panel .cm-type-count {
+    display: none;
+  }
+
+  .cm-panel .cm-type.is-active {
+    color: #fff;
+    background: var(--cm-primary);
+    border-color: var(--cm-primary);
+    box-shadow: none;
+  }
+
+  .cm-panel .cm-cities {
+    max-height: 260px;
+  }
+}
+
+@media (max-width: 380px) {
+  .cm-panel .cm-city-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-panel {
+    animation: none;
+  }
+}
